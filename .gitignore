@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+.pip-cache/
+dist/
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+assetmaker.local.json
+*.log
+.godot/
+*.uid
