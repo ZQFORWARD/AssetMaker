@@ -9,6 +9,16 @@ STAGES = [
     ("spec","规格检查"),("blender","Blender 生成"),("validate","GLB 自动验收"),
     ("import","Godot 导入"),("verify","Godot 物理与资源验收"),("package","交付打包")
 ]
+PROP_STAGES = [
+    ("spec","规格检查"),("source","输入预处理"),("generate","原始模型"),
+    ("postprocess","Blender 后处理"),("validate","GLB 自动验收"),
+    ("import","Godot 导入"),("verify","Godot 资源与物理验收"),("package","交付打包")
+]
+VEGETATION_STAGES = [
+    ("spec","规格检查"),("source","参考图与生成参数"),("generate","本地植被生成"),
+    ("blender","植被网格与 LOD"),("validate","植被数据验收"),("import","Godot 导入"),
+    ("verify","Godot 资源与碰撞验收"),("wind","风动渲染验收"),("package","交付打包")
+]
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -41,10 +51,19 @@ class Store:
             row=db.execute("SELECT body FROM jobs WHERE id=?",(job_id,)).fetchone()
         return json.loads(row[0]) if row else None
 
-    def create(self,spec,fingerprint):
+    def create(self,spec,fingerprint,style_source_id=None):
+        stages=list(VEGETATION_STAGES if spec.get("category")=="vegetation" else PROP_STAGES if spec.get("category")=="prop" else STAGES)
+        validate=next(i for i,(key,_) in enumerate(stages) if key=="validate")
+        if style_source_id:
+            stages=stages[:1]+[("reuse","复用成品几何")]+stages[validate:]
+            validate=2
+        if spec.get("style"):
+            stages.insert(validate,("style","本地材质风格转换"))
         job=dict(id=uuid.uuid4().hex,created=now(),updated=now(),status="queued",spec=spec,
-                 fingerprint=fingerprint,stages=[dict(id=k,label=v,status="pending") for k,v in STAGES],
+                 fingerprint=fingerprint,stages=[dict(id=k,label=v,status="pending") for k,v in stages],
                  error=None,artifacts={},qa=None,godot_qa=None,cancel_requested=False)
+        if style_source_id:
+            job["style_source_id"]=style_source_id
         with self.connect() as db:
             db.execute("INSERT INTO jobs VALUES (?,?,?)",(job["id"],job["created"],json.dumps(job,ensure_ascii=False)))
         return job

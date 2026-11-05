@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "assetmaker"
-version = "0.1.0"
+version = "0.4.0"
 description = "Local Blender-to-Godot modular asset pipeline"
 requires-python = ">=3.11"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "Pillow>=10.3,<12", "python-multipart>=0.0.18"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1"]
@@ -17,4 +17,4 @@ include = ["assetmaker*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: runs real Blender and Godot executables"]
+markers = ["integration: runs real Blender and Godot executables", "model: runs installed local CUDA image-to-3D model"]

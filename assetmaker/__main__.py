@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from .config import DATA
 from .pipeline import Pipeline
-from .spec import ModuleSpec
+from .spec import parse_spec
 from .store import Store
 
 def main():
@@ -23,7 +23,7 @@ def main():
         from .api import create_app
         uvicorn.run(create_app(),host="127.0.0.1",port=args.port,log_level="info",access_log=False)
         return 0
-    spec=ModuleSpec.model_validate_json(args.spec.read_text(encoding="utf-8")).model_dump()
+    spec=parse_spec(json.loads(args.spec.read_text(encoding="utf-8"))).model_dump()
     store=Store(DATA);pipeline=Pipeline(store)
     try:
         pipeline.recover()

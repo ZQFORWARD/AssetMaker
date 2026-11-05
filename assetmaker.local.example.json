@@ -1,4 +1,7 @@
 {
   "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
-  "godot": "F:\\godot\\Godot_v4.7.1-stable_win64.exe"
+  "godot": "F:\\godot\\Godot_v4.7.1-stable_win64.exe",
+  "model_python": "C:\\Users\\ZQ\\Documents\\AssetMaker\\data\\runtimes\\triposr\\Scripts\\python.exe",
+  "triposr_model": "C:\\Users\\ZQ\\Documents\\AssetMaker\\data\\models\\triposr",
+  "triposr_source": "C:\\Users\\ZQ\\Documents\\AssetMaker\\data\\providers\\TripoSR"
 }
